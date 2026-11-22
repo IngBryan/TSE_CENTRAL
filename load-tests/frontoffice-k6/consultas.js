@@ -101,7 +101,7 @@ function query(front, basePath, cookies, [page, ids]) {
 
 /** Testing login of a frontoffice (LOGIN_TESTING=true): the session cookie it sets. */
 function testingLogin(basePath) {
-  const res = http.post(`${BASE_URL}${basePath}/auth/testing`, { cedula: CEDULA }, {
+  const res = http.get(`${BASE_URL}${basePath}/auth/testing?cedula=${CEDULA}`, {
     // The fronts only accept the login from their own origin (CSRF)
     headers: { Origin: ORIGIN },
     tags: { kind: "login", name: `${basePath}/auth/testing` },
