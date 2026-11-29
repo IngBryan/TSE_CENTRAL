@@ -197,8 +197,11 @@ public class FiscalizacionHabilitacionesService {
     }
 
     private static PeriodoVista itv(ITV i, LocalDate hoy) {
-        return new PeriodoVista(null, i.getFechaEmision().toString(), i.getFechaVencimiento().toString(),
-                vigencia(i.vigenteEn(hoy), i.getFechaVencimiento(), hoy), dias(hoy, i.getFechaVencimiento()));
+        EstadoDocumento estado = hoy.isBefore(i.getFechaEmision())
+                ? EstadoDocumento.AUN_NO_VIGENTE
+                : vigencia(i.vigenteEn(hoy), i.getFechaVencimiento(), hoy);
+        return new PeriodoVista(null, i.getFechaEmision().toString(), i.getFechaVencimiento().toString(), estado,
+                dias(hoy, i.getFechaVencimiento()));
     }
 
     private static EstadoDocumento vigencia(boolean vigente, LocalDate vencimiento, LocalDate hoy) {

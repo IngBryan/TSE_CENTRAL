@@ -235,6 +235,24 @@ class PersonasYVehiculosTest {
     }
 
     @Test
+    void laItvNoEstaVigenteAntesDeSuEmision() {
+        ITV itv = new ITV(LocalDate.of(2025, 6, 30), LocalDate.of(2026, 6, 30), new Vehiculo());
+
+        assertFalse(itv.vigenteEn(LocalDate.of(2025, 6, 29)));
+        assertTrue(itv.vigenteEn(LocalDate.of(2025, 6, 30)));
+    }
+
+    @Test
+    void unaItvFuturaNoHabilitaAlVehiculo() {
+        LocalDate hoy = LocalDate.of(2026, 6, 1);
+        Vehiculo vehiculo = new Vehiculo("SBA1234", "Volvo", "FH", 15_000, 25_000, null);
+        PermisoCirculacion permiso = new PermisoCirculacion("PC-1", hoy.minusMonths(1), hoy.plusMonths(6), vehiculo);
+        ITV futura = new ITV(hoy.plusDays(10), hoy.plusYears(1), vehiculo);
+
+        assertFalse(vehiculo.habilitadoEn(hoy, permiso, List.of(futura)));
+    }
+
+    @Test
     void elVehiculoEstaHabilitadoSiEstaActivoConPermisoEItvVigentes() {
         LocalDate hoy = LocalDate.of(2026, 6, 1);
         Vehiculo vehiculo = new Vehiculo("SBA1234", "Volvo", "FH", 15_000, 25_000, null);
