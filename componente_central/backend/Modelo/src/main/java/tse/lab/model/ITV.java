@@ -60,7 +60,7 @@ public class ITV implements Serializable {
     }
 
     public boolean vigenteEn(LocalDate fecha) {
-        return !fecha.isAfter(fechaVencimiento);
+        return !fecha.isBefore(fechaEmision) && !fecha.isAfter(fechaVencimiento);
     }
 
     public Vehiculo getVehiculo() {
